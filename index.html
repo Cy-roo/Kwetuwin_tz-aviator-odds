@@ -76,7 +76,7 @@ function getSettings(){
     d.videoTitle=serverSettings.videoTitle||d.videoTitle;
     d.signals=serverSettings.signals||d.signals;
   }
-  return{whatsapp:d.whatsapp||'255723112590',odds:d.odds||'3.00x',range:d.range||'2.80x - 3.20x',window:d.window||'14:00 - 15:00 & 20:00 - 21:00',video:d.video||'',videoTitle:d.videoTitle||'Jana - 3.45x',receiveCountry:d.receiveCountry||'KE',tzNumber:d.tzNumber||'255700000000',tzName:d.tzName||'vincent towett',keNumber:d.keNumber||'254700000000',keName:d.keName||'vincent towett',signals:d.signals||'14:05 - Lenga 3.10x\n14:20 - Lenga 3.00x\n14:40 - Lenga 2.90x\n20:05 - Lenga 3.20x\n20:25 - Lenga 3.00x'};}
+  return{whatsapp:d.whatsapp||'254112311950',odds:d.odds||'3.00x',range:d.range||'2.80x - 3.20x',window:d.window||'14:00 - 15:00 & 20:00 - 21:00',video:d.video||'',videoTitle:d.videoTitle||'Jana - 3.45x',receiveCountry:d.receiveCountry||'KE',tzNumber:d.tzNumber||'254723112595',tzName:d.tzName||'cyrus kipkoech',keNumber:d.keNumber||'254723112595',keName:d.keName||'Cyrus kipkoech',signals:d.signals||'14:05 - Lenga 3.10x\n14:20 - Lenga 3.00x\n14:40 - Lenga 2.90x\n20:05 - Lenga 3.20x\n20:25 - Lenga 3.00x'};}
 function tapTz(){tzTaps++;if(tzTaps>=5){tzTaps=0;showAdmin();}setTimeout(()=>{tzTaps=0},3000);}
 function renderSites(){document.getElementById('sites').innerHTML=sites.map((s,i)=>`<div class="site" id="site${i}" onclick="selectSite(${i})"><b>${s.name}</b><br><small>${s.tag}</small></div>`).join('');}
 function selectSite(i){chosenSite=sites[i].name;document.querySelectorAll('.site').forEach(e=>e.classList.remove('active'));document.getElementById('site'+i).classList.add('active');}
