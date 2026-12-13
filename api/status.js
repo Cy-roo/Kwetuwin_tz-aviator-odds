@@ -1,10 +1,14 @@
-// Hifadhi hali ya malipo kwa muda - Vercel in-memory
-globalThis.__kwetz_status = globalThis.__kwetz_status || {};
-export default function handler(req, res){
+export default async function handler(req, res){
+  const URL = process.env.UPSTASH_REDIS_REST_URL;
+  const TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN;
   const { ref, status } = req.query;
-  if(req.method === 'POST' || status){
-    globalThis.__kwetz_status[ref] = status;
+  if(!URL || !TOKEN) return res.status(500).json({error:'Redis not configured'});
+  const headers = { Authorization: `Bearer ${TOKEN}` };
+  if(status){
+    await fetch(`${URL}/set/${ref}/${status}`, { headers });
     return res.status(200).json({ok:true});
   }
-  return res.status(200).json({status: globalThis.__kwetz_status[ref] || 'pending'});
+  let r = await fetch(`${URL}/get/${ref}`, { headers });
+  let j = await r.json();
+  return res.status(200).json({ status: j.result || 'pending' });
 }
