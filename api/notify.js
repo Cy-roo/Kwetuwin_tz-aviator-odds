@@ -1,14 +1,19 @@
 export default async function handler(req, res){
-  const URL = process.env.UPSTASH_REDIS_REST_URL || process.env.REDIS_URL;
-  const TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.REDIS_TOKEN;
-  const { ref, status } = req.query;
-  if(!URL || !TOKEN) return res.status(500).json({error:'Redis not configured'});
-  const headers = { Authorization: `Bearer ${TOKEN}` };
-  if(status){
-    await fetch(`${URL}/set/${ref}/${status}`, { headers });
-    return res.status(200).json({ok:true});
+  if(req.method !== 'POST') return res.status(405).json({error:'POST only'});
+  const { phone, site, pkg, amount, method, ref, shot } = req.body || {};
+  const BOT = process.env.TELEGRAM_BOT_TOKEN;
+  const CHAT = process.env.TELEGRAM_CHAT_ID;
+  const caption = `🔔 MALIPO MAPYA - KwetuWin TZ\n\n📱 Mteja: ${phone}\n🌐 Tovuti: ${site}\n📦 Kifurushi: ${pkg}\n💰 Kiasi: TZS ${amount}\n💳 Njia: ${method}\n🆔 Ref: ${ref}`;
+  const keyboard = { inline_keyboard: [[ { text:'✅ IDHINISHA', callback_data:`approve:${ref}` }, { text:'❌ KATAA', callback_data:`reject:${ref}` } ]] };
+  let r = await fetch(`https://api.telegram.org/bot${BOT}/sendPhoto`,{
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ chat_id: CHAT, caption, photo: shot, reply_markup: keyboard })
+  });
+  if(!r.ok){
+    await fetch(`https://api.telegram.org/bot${BOT}/sendMessage`,{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ chat_id: CHAT, text: caption + '\n\n(Picha haikutumika - kubwa)', reply_markup: keyboard })
+    });
   }
-  let r = await fetch(`${URL}/get/${ref}`, { headers });
-  let j = await r.json();
-  return res.status(200).json({ status: j.result || 'pending' });
+  return res.status(200).json({ok:true});
 }
