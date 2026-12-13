@@ -1,21 +1,26 @@
-export default async function handler(req,res){
-  if(req.method!=='POST') return res.status(405).json({message:'Method not allowed'});
-  const {phone, pkg, amount, method, site, ref, shot} = req.body;
-  const TOKEN = process.env.TELEGRAM_BOT_TOKEN;
-  const CHAT_ID = process.env.TELEGRAM_CHAT_ID;
-  if(!TOKEN || !CHAT_ID) return res.json({message:'Telegram not configured'});
-  const msg = `🔔 MALIPO MAPYA - KwetuWin TZ\n\n📱 Mteja: ${phone}\n🎯 Tovuti: ${site}\n📦 Kifurushi: ${pkg}\n💰 Kiasi: TZS ${amount}\n💳 Njia: ${method}\n🧾 Ref: ${ref}\n\nFungua Admin Panel u-approve.`;
-  try{
-    await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:CHAT_ID,text:msg})});
-    if(shot && shot.startsWith('data:image')){
-      let base64 = shot.split(',')[1];
-      let buffer = Buffer.from(base64,'base64');
-      let form = new FormData();
-      form.append('chat_id', CHAT_ID);
-      form.append('photo', new Blob([buffer],{type:'image/jpeg'}), 'screenshot.jpg');
-      form.append('caption', 'Screenshot - '+ref);
-      await fetch(`https://api.telegram.org/bot${TOKEN}/sendPhoto`,{method:'POST',body:form});
-    }
-    return res.json({status:'sent'});
-  }catch(e){ return res.status(500).json({message:e.message}); }
+export default async function handler(req, res){
+  if(req.method !== 'POST') return res.status(405).json({error:'POST only'});
+  const { phone, site, pkg, amount, method, ref, shot } = req.body || {};
+  const BOT = process.env.TELEGRAM_BOT_TOKEN;
+  const CHAT = process.env.TELEGRAM_CHAT_ID;
+  const caption = `🔔 MALIPO MAPYA - KwetuWin TZ\n\n📱 Mteja: ${phone}\n🌐 Tovuti: ${site}\n📦 Kifurushi: ${pkg}\n💰 Kiasi: TZS ${amount}\n💳 Njia: ${method}\n🆔 Ref: ${ref}`;
+  // Tuma picha + buttons
+  let photoRes = await fetch(`https://api.telegram.org/bot${BOT}/sendPhoto`,{
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({
+      chat_id: CHAT, caption, photo: shot,
+      reply_markup: { inline_keyboard: [[
+        { text:'✅ IDHINISHA', callback_data:`approve:${ref}` },
+        { text:'❌ KATAA', callback_data:`reject:${ref}` }
+      ]]}
+    })
+  });
+  // Kama picha imeshindikana (kubwa), tuma text tu + buttons
+  if(!photoRes.ok){
+    await fetch(`https://api.telegram.org/bot${BOT}/sendMessage`,{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({chat_id: CHAT, text: caption + '\n\n(Picha haikutumika - kubwa)', reply_markup:{inline_keyboard:[[{text:'✅ IDHINISHA', callback_data:`approve:${ref}`},{text:'❌ KATAA', callback_data:`reject:${ref}`}]]}})
+    });
+  }
+  return res.status(200).json({ok:true});
 }
