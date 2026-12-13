@@ -1,11 +1,12 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>KwetuWin TZ - Aviator Predictions</title><style>
+<!DOCTYPE html><html lang="sw"><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>KwetuWin TZ - Utabiri wa Aviator</title><style>
 *{box-sizing:border-box}body{margin:0;background:#0b0b0f;color:#fff;font-family:Arial}
 .screen{max-width:520px;margin:0 auto;min-height:100vh;padding:16px}
 .top{display:flex;justify-content:space-between;font-weight:900;padding:10px 0}.top b{color:#ffd700}
 .hero{text-align:center;background:linear-gradient(180deg,#e11d2e,#0b0b0f);padding:22px;border-radius:14px}
 .hero h1{font-size:28px;margin:8px 0}.hero p{color:#ddd;font-size:14px;line-height:1.5}
 .card{background:#1c1c22;padding:16px;border-radius:14px;margin:12px 0}
-input,select{width:100%;padding:13px;margin:8px 0;border-radius:8px;border:none;font-size:16px}
+input,select,textarea{width:100%;padding:13px;margin:8px 0;border-radius:8px;border:none;font-size:16px}
+textarea{min-height:100px}
 label{font-weight:bold;font-size:14px}
 .green{background:#00a651;color:#fff;border:none;padding:15px;width:100%;border-radius:10px;font-weight:900;font-size:16px}
 .white{background:#fff;color:#000;border:none;padding:12px;width:100%;border-radius:10px;font-weight:900;margin-top:8px}
@@ -19,102 +20,71 @@ label{font-weight:bold;font-size:14px}
 .pred{font-size:42px;text-align:center;font-weight:900;color:#ffd700}
 .small{font-size:12px;color:#aaa;text-align:center;line-height:1.5;padding:10px}
 .badge{background:#ffd700;color:#000;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:900}
+.sig{background:#222;padding:12px;border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;align-items:center}
+.sig b{color:#ffd700;font-size:18px}
 </style></head><body><div class="screen">
 
 <div id="authScreen">
 <div class="top"><span>✈️ KWETU<span style="color:#e11d2e">WIN</span> TZ</span><b>TANZANIA</b></div>
-<div class="hero"><span class="badge">TANZANIA AVIATOR ANALYSIS</span><h1>Cash Out At 3x.<br>Stop Losing.</h1><p>I analyse TZ sites patterns. I advise you to target 3x, not chase 50x. Discipline is how you survive.</p></div>
-<div class="card"><h3>Create New Account</h3>
-<label>Phone Number (TZ)</label><input id="phone" placeholder="e.g 0712345678">
-<label>Password</label><input id="pass" type="password" placeholder="Password 4+ characters">
-<button class="green" onclick="register()">Create Account</button>
-<button class="white" onclick="login()">I Already Have Account - Login</button>
+<div class="hero"><span class="badge">UCHAMBUZI WA AVIATOR TANZANIA</span><h1>Toka kwa 3x.<br>Acha Kupoteza.</h1><p>Ninachambua mifumo ya tovuti za TZ. Nakushauri ulenge 3x, usifukuzie 50x. Nidhamu ndio inakusaidia kushinda.</p></div>
+<div class="card"><h3>Tengeneza Akaunti Mpya</h3>
+<label>Namba ya Simu (TZ)</label><input id="phone" placeholder="mfano 0712345678">
+<label>Nenosiri</label><input id="pass" type="password" placeholder="Nenosiri lenye herufi 4+">
+<button class="green" onclick="register()">Tengeneza Akaunti</button>
+<button class="white" onclick="login()">Nina Akaunti Tayari - Ingia</button>
 <p id="authMsg" style="text-align:center;color:#ffcc00"></p>
-<p class="small">By registering you confirm you are 18+. Predictions are analysis only, not guaranteed. Gamble responsibly.</p>
+<p class="small">Kwa kujisajili unathibitisha una miaka 18+. Utabiri ni uchambuzi tu, sio uhakika. Cheza kwa uwajibikaji.</p>
 <button onclick="showAdmin()" style="background:none;border:none;color:#555;width:100%;padding:10px;font-size:12px">Admin</button></div>
 </div>
 
 <div id="adminScreen" style="display:none">
-<h2>🔐 Admin Panel</h2>
-<div class="card"><label>Admin PIN</label><input id="adminPin" type="password" placeholder="Default PIN: 1234"><button class="green" onclick="unlockAdmin()">Unlock</button><p id="adminMsg" style="text-align:center;color:#ffcc00"></p></div>
+<h2>🔐 Paneli ya Admin</h2>
+<div class="card"><label>PIN ya Admin</label><input id="adminPin" type="password" placeholder="PIN ya kwanza: 1234"><button class="green" onclick="unlockAdmin()">Fungua</button><p id="adminMsg" style="text-align:center;color:#ffcc00"></p></div>
 <div id="adminForm" style="display:none">
-<div class="card"><h3>⚙️ Settings - Badilisha Hapa</h3>
-<label>WhatsApp Number (e.g 255723112595)</label><input id="aWhatsapp">
-<label>Today's Target Odds (e.g 3.00x)</label><input id="aOdds">
-<label>Cash Out Range</label><input id="aRange">
-<label>Best Window Today</label><input id="aWindow">
-<label>Video Link - Previous Runs (YouTube / .mp4)</label><input id="aVideo">
-<label>Video Title</label><input id="aVideoTitle">
+<div class="card"><h3>⚙️ Mipangilio - Badilisha Hapa</h3>
+<label>Namba ya WhatsApp (mfano 255723112595)</label><input id="aWhatsapp">
+<label>Lengo la Leo (mfano 3.00x)</label><input id="aOdds">
+<label>Wigo wa Kutoka (mfano 2.80x - 3.20x)</label><input id="aRange">
+<label>Muda Bora Leo</label><input id="aWindow">
+<label>Link ya Video - Mbio Zilizopita (Hiari - Ukiacha tupu, video haitaonekana)</label><input id="aVideo" placeholder="Weka link ya YouTube au uache tupu">
+<label>Kichwa cha Video</label><input id="aVideoTitle">
+<label>Signals za Leo kwa Wingi (Bulk) - Andika signal moja kwa mstari, mfano: 14:05 - Lenga 3.10x</label><textarea id="aSignals">14:05 - Lenga 3.10x
+14:20 - Lenga 3.00x
+14:40 - Lenga 2.90x
+20:05 - Lenga 3.20x
+20:25 - Lenga 3.00x</textarea>
 </div>
-<div class="card" style="border:2px solid #ffd700"><h3>💰 Namba ya Kupokea - KENYA</h3><p style="font-size:13px;color:#aaa">Namba moja kwa wote: M-Pesa, Tigo Pesa, Airtel wote wanatuma hapa. Ukibadilisha hapa, ina-update kwa wateja wote.</p>
+<div class="card" style="border:2px solid #ffd700"><h3>💰 Namba ya Kupokea - KENYA</h3><p style="font-size:13px;color:#aaa">Namba moja kwa wote: M-Pesa, Tigo Pesa, Airtel wote wanatuma hapa.</p>
 <label>Namba ya Kenya (+254...)</label><input id="aKeNumber" placeholder="254723112595">
-<label>Jina la Kupokea</label><input id="aKeName" placeholder="e.g JUMA K.">
+<label>Jina la Kupokea</label><input id="aKeName" placeholder="mfano JUMA K.">
 </div>
-<button class="green" onclick="saveAdmin()">SAVE CHANGES ✅</button><p id="saveMsg" style="text-align:center;color:#00ff88"></p>
-<div class="card"><h3>📸 Pending Payments - Approve</h3><div id="pendingList"></div><button class="white" onclick="renderPending()">Refresh Pending 🔄</button></div>
-<button class="white" onclick="hideAdmin()">← Back to Home</button>
+<button class="green" onclick="saveAdmin()">HIFADHI MABADILIKO ✅</button><p id="saveMsg" style="text-align:center;color:#00ff88"></p>
+<div class="card"><h3>📸 Malipo Yanayosubiri - Idhinisha</h3><div id="pendingList"></div><button class="white" onclick="renderPending()">Pakia Upya 🔄</button></div>
+<button class="white" onclick="hideAdmin()">← Rudi Nyumbani</button>
 </div></div>
 
 <div id="siteScreen" style="display:none">
-<div class="top"><span>Welcome <span id="userPhone"></span></span><button onclick="logout()" style="background:#333;color:#fff;border:none;padding:8px;border-radius:8px">Logout</button></div>
-<h2>Step 2: Choose Your Betting Site</h2><p style="color:#aaa">Which TZ site do you play Aviator on?</p><div class="grid" id="sites"></div><button class="green" onclick="goPackage()">Continue →</button></div>
+<div class="top"><span>Karibu <span id="userPhone"></span></span><button onclick="logout()" style="background:#333;color:#fff;border:none;padding:8px;border-radius:8px">Toka</button></div>
+<h2>Hatua ya 2: Chagua Tovuti Yako ya Kubeti</h2><p style="color:#aaa">Unacheza Aviator kwenye tovuti gani ya TZ?</p><div class="grid" id="sites"></div><button class="green" onclick="goPackage()">Endelea →</button></div>
 
 <div id="pkgScreen" style="display:none">
-<h2>Step 3: Choose Package By Time</h2><p style="color:#aaa">Site: <b id="chosenSite" style="color:#ffd700"></b></p><div id="pkgs"></div><button class="green" onclick="goPay()">Continue to Payment →</button><button class="white" onclick="backSite()">← Back</button></div>
+<h2>Hatua ya 3: Chagua Kifurushi kwa Muda</h2><p style="color:#aaa">Tovuti: <b id="chosenSite" style="color:#ffd700"></b></p><div id="pkgs"></div><button class="green" onclick="goPay()">Endelea kwa Malipo →</button><button class="white" onclick="backSite()">← Rudi</button></div>
 
 <div id="payScreen" style="display:none">
-<h2>Step 4: Payment - TZ → Kenya</h2>
-<div class="card" style="border:2px solid #ffd700"><h3 style="margin:0">📱 Lipa Hapa</h3><p>Umechagua: <b id="payMethodName" style="color:#ffd700"></b></p><p style="line-height:1.7"><b>Tuma kwa (Kenya):</b> <span id="payToNumber" style="color:#00ff88;font-size:19px;font-weight:900"></span><br><b>Jina:</b> <span id="payToName"></span><br><b>Kiasi:</b> <b id="payAmt2" style="color:#ffd700;font-size:20px"></b><br><b>Site:</b> <span id="paySite2"></span> | <b>Package:</b> <span id="payPkg2"></span></p><div id="payProcedure" style="background:#333;padding:12px;border-radius:10px;font-size:14px;line-height:1.7"></div></div>
-<div class="card"><label>Upload Screenshot ya Malipo</label><input type="file" id="payShot" accept="image/*" onchange="previewShot(event)" style="background:#fff;padding:10px"><img id="shotPreview" style="width:100%;border-radius:10px;display:none;margin-top:10px"><label>Namba Uliyotumia Kulipa</label><input id="payPhone"><label>Mfumo Uliotumia</label><div id="payMethods"></div><button class="green" onclick="submitPayment()">Nimelipa - Tuma Screenshot ✅</button><p id="payMsg" style="text-align:center;color:#ffcc00"></p></div><button class="white" onclick="backPkg()">← Back</button></div>
+<h2>Hatua ya 4: Malipo - TZ → Kenya</h2>
+<div class="card" style="border:2px solid #ffd700"><h3 style="margin:0">📱 Lipa Hapa</h3><p>Umechagua: <b id="payMethodName" style="color:#ffd700"></b></p><p style="line-height:1.7"><b>Tuma kwa (Kenya):</b> <span id="payToNumber" style="color:#00ff88;font-size:19px;font-weight:900"></span><br><b>Jina:</b> <span id="payToName"></span><br><b>Kiasi:</b> <b id="payAmt2" style="color:#ffd700;font-size:20px"></b><br><b>Tovuti:</b> <span id="paySite2"></span> | <b>Kifurushi:</b> <span id="payPkg2"></span></p><div id="payProcedure" style="background:#333;padding:12px;border-radius:10px;font-size:14px;line-height:1.7"></div></div>
+<div class="card"><label>Pakia Picha ya Malipo (Screenshot)</label><input type="file" id="payShot" accept="image/*" onchange="previewShot(event)" style="background:#fff;padding:10px"><img id="shotPreview" style="width:100%;border-radius:10px;display:none;margin-top:10px"><label>Namba Uliyotumia Kulipa</label><input id="payPhone"><label>Mfumo Uliotumia</label><div id="payMethods"></div><button class="green" onclick="submitPayment()">Nimelipa - Tuma Picha ✅</button><p id="payMsg" style="text-align:center;color:#ffcc00"></p></div><button class="white" onclick="backPkg()">← Rudi</button></div>
 
-<div id="waitScreen" style="display:none"><div class="card" style="text-align:center;padding:30px"><div style="font-size:60px">⏳</div><h2>Payment Imetumwa!</h2><p>Screenshot imetumwa kwa Admin. Subiri approve (dakika 2-5).</p><p id="waitInfo" style="color:#ffd700"></p><button class="green" onclick="checkApproval()">Check If Approved 🔄</button></div></div>
+<div id="waitScreen" style="display:none"><div class="card" style="text-align:center;padding:30px"><div style="font-size:60px">⏳</div><h2>Malipo Yametumwa!</h2><p>Picha yako imetumwa kwa Admin. Subiri kuidhinishwa (dakika 2-5).</p><p id="waitInfo" style="color:#ffd700"></p><button class="green" onclick="checkApproval()">Angalia Kama Umeidhinishwa 🔄</button></div></div>
 
 <div id="predScreen" style="display:none">
-<div class="top"><span>✈️ KWETUWIN TZ</span><b>VIP ACTIVE</b></div>
-<div class="card"><h3>🎯 Today's Prediction</h3><p>Site: <b id="predSite"></b> | Package: <b id="predPkg"></b><br>Valid Until: <b id="predExpiry" style="color:#00ff88"></b></p><div class="pred">TARGET 3.00x</div><p style="text-align:center">Strategy: Cash Out at <b id="predRange" style="color:#00ff88">2.80x - 3.20x</b><br>1 bet per round. If you lose 2 in a row, STOP 10 mins.<br>Max 5 rounds per session.</p><p style="text-align:center;color:#ffd700">Best Window Today:<br><b id="predWindow">14:00 - 15:00 & 20:00 - 21:00 EAT</b></p></div>
-<div class="card"><h3>🎥 Previous Runs - Proof</h3><p id="videoTitle" style="text-align:center">Yesterday - Won 3.45x</p><div id="videoBox" style="text-align:center"></div></div>
-<div class="card"><h3>📊 My Last Calls</h3><div id="history"></div></div>
-<div class="card"><button class="green" onclick="window.open('https://wa.me/'+getSettings().whatsapp)">WhatsApp Me</button></div>
-<button class="white" onclick="logout()">Logout</button>
-<p class="small">DISCLAIMER: Analysis for education/entertainment only. Aviator is chance-based. No prediction is guaranteed. You can still lose. 18+ only. Play responsibly.</p></div>
+<div class="top"><span>✈️ KWETUWIN TZ</span><b>VIP INAFANYA KAZI</b></div>
+<div class="card"><h3>🎯 Utabiri wa Leo</h3><p>Tovuti: <b id="predSite"></b> | Kifurushi: <b id="predPkg"></b><br>Inaisha: <b id="predExpiry" style="color:#00ff88"></b></p><div class="pred">LENGA 3.00x</div><p style="text-align:center">Mkakati: Toka kwa <b id="predRange" style="color:#00ff88">2.80x - 3.20x</b><br>Beti 1 kwa kila raundi. Ukipoteza mara 2 mfululizo, SIMAMA dakika 10.<br>Usiwahi kucheza zaidi ya raundi 5 kwa mkupuo mmoja.</p><p style="text-align:center;color:#ffd700">Muda Bora Leo:<br><b id="predWindow">14:00 - 15:00 & 20:00 - 21:00</b></p></div>
 
-</div><script>
-let user=null, chosenSite='', chosenPkg=null, chosenPay='M-Pesa TZ', currentShot='';
-let sites=[{name:'BetPawa TZ',tag:'Most Popular in TZ'},{name:'Meridianbet TZ',tag:'High Traffic'},{name:'SportPesa TZ',tag:'Fast Cash Out'},{name:'Parimatch TZ',tag:'Aviator + Crash'},{name:'Betway TZ',tag:'Stable Odds'},{name:'PremierBet TZ',tag:'Local Favourite'},{name:'1xBet TZ',tag:'Many Crash Games'},{name:'Gal Sport TZ',tag:'TZ Local'}];
-let pkgs=[{name:'10 Minutes Flash',time:0.16,price:10000,desc:'Quick 10 min - 1 signal'},{name:'20 Minutes',time:0.33,price:30000,desc:'2 signals - Fast session'},{name:'30 Minutes',time:0.5,price:50000,desc:'3 signals - Hot window'},{name:'40 Minutes',time:0.66,price:60000,desc:'4 signals - Extended'},{name:'1 Hour VIP',time:1,price:100000,desc:'Most Popular - Full hour'},{name:'6 Hours - Full Day VIP',time:6,price:200000,desc:'Best Value - All windows'}];
-let payMethods=['M-Pesa TZ','Tigo Pesa','Airtel Money','HaloPesa'];
-function cleanTZ(p){p=(p||'').replace(/[\s-]/g,''); if(p.startsWith('+255')) p='0'+p.slice(4); if(p.startsWith('255')) p='0'+p.slice(3); return p;}
-function getSettings(){ let d=JSON.parse(localStorage.getItem('kwetz_settings')||'{}'); return { whatsapp:d.whatsapp||'255723112595', odds:d.odds||'3.00x', range:d.range||'2.80x - 3.20x', window:d.window||'14:00 - 15:00 & 20:00 - 21:00 EAT', video:d.video||'', videoTitle:d.videoTitle||'Yesterday 20:00 - Won 3.45x', keNumber:d.keNumber||'254723112595', keName:d.keName||'KWETUWIN KE' }; }
-function renderSites(){document.getElementById('sites').innerHTML=sites.map((s,i)=>`<div class="site" id="site${i}" onclick="selectSite(${i})"><b>${s.name}</b><br><small>${s.tag}</small></div>`).join('');}
-function selectSite(i){chosenSite=sites[i].name; document.querySelectorAll('.site').forEach(e=>e.classList.remove('active')); document.getElementById('site'+i).classList.add('active');}
-function renderPkgs(){document.getElementById('pkgs').innerHTML=pkgs.map((p,i)=>`<div class="pkg" id="pkg${i}" onclick="selectPkg(${i})"><span><b>${p.name}</b><br><small>${p.desc}</small></span><b>TZS ${p.price.toLocaleString()}</b></div>`).join('');}
-function selectPkg(i){chosenPkg=pkgs[i]; document.querySelectorAll('.pkg').forEach(e=>e.classList.remove('active')); document.getElementById('pkg'+i).classList.add('active');}
-function renderPay(){document.getElementById('payMethods').innerHTML=payMethods.map((m,i)=>`<div class="payOpt" id="pay${i}" onclick="selectPay(${i})">${m} → Kenya</div>`).join(''); selectPay(0);}
-function selectPay(i){chosenPay=payMethods[i]; document.querySelectorAll('.payOpt').forEach(e=>e.classList.remove('active')); document.getElementById('pay'+i).classList.add('active'); if(document.getElementById('payScreen').style.display==='block') updatePayDisplay();}
-function register(){let p=cleanTZ(document.getElementById('phone').value), pw=document.getElementById('pass').value.trim(); if(p.length<10||pw.length<4){document.getElementById('authMsg').innerText='Weka namba sahihi ya TZ na password 4+';return;} let users=JSON.parse(localStorage.getItem('kwetz_users')||'{}'); if(users[p]){document.getElementById('authMsg').innerText='Umesha-register. Bonyeza Login.';return;} users[p]=pw; localStorage.setItem('kwetz_users',JSON.stringify(users)); user={phone:p}; goSite();}
-function login(){let p=cleanTZ(document.getElementById('phone').value), pw=document.getElementById('pass').value.trim(); let users=JSON.parse(localStorage.getItem('kwetz_users')||'{}'); if(users[p]&&users[p]===pw){user={phone:p}; goSite();} else document.getElementById('authMsg').innerText='Namba au password si sahihi.';}
-function goSite(){document.getElementById('authScreen').style.display='none';document.getElementById('siteScreen').style.display='block';document.getElementById('userPhone').innerText=user.phone; renderSites();}
-function goPackage(){if(!chosenSite){alert('Chagua betting site kwanza');return;} document.getElementById('siteScreen').style.display='none';document.getElementById('pkgScreen').style.display='block';document.getElementById('chosenSite').innerText=chosenSite; renderPkgs();}
-function backSite(){document.getElementById('pkgScreen').style.display='none';document.getElementById('siteScreen').style.display='block';}
-function backPkg(){document.getElementById('payScreen').style.display='none';document.getElementById('pkgScreen').style.display='block';}
-function getProcedure(method){let s=getSettings(); let amt=chosenPkg?chosenPkg.price.toLocaleString():'';
- if(method==='M-Pesa TZ') return `<b>Procedure - M-Pesa TZ → Kenya:</b><br>1. Piga <b>*150*00#</b><br>2. Chagua <b>M-Pesa Global / Send Abroad</b><br>3. Chagua <b>Kenya - M-Pesa</b><br>4. Weka namba: <b>+${s.keNumber}</b> (${s.keName})<br>5. Weka kiasi: <b>TZS ${amt}</b><br>6. Weka PIN, chukua SCREENSHOT`;
- if(method==='Tigo Pesa') return `<b>Procedure - Tigo Pesa → Kenya:</b><br>1. Piga <b>*150*01#</b><br>2. Chagua <b>Tuma Pesa / Send Money</b><br>3. Chagua <b>Kimataifa / International</b><br>4. Chagua <b>Kenya - M-Pesa</b><br>5. Weka namba: <b>+${s.keNumber}</b> (${s.keName})<br>6. Weka kiasi: <b>TZS ${amt}</b><br>7. Weka PIN, chukua SCREENSHOT`;
- if(method==='Airtel Money') return `<b>Procedure - Airtel Money TZ → Kenya:</b><br>1. Piga <b>*150*60#</b><br>2. Chagua <b>Send Money</b><br>3. Chagua <b>To Other Country</b><br>4. Chagua <b>Kenya</b><br>5. Weka namba: <b>+${s.keNumber}</b> (${s.keName})<br>6. Weka kiasi: <b>TZS ${amt}</b><br>7. Weka PIN, chukua SCREENSHOT`;
- return `<b>Procedure - HaloPesa → Kenya:</b><br>1. Piga <b>*150*88#</b><br>2. Chagua <b>Tuma Pesa Kimataifa</b><br>3. Chagua <b>Kenya</b><br>4. Weka namba: <b>+${s.keNumber}</b> (${s.keName})<br>5. Weka kiasi: <b>TZS ${amt}</b><br>6. Weka PIN, chukua SCREENSHOT`;}
-function updatePayDisplay(){let s=getSettings(); document.getElementById('payToNumber').innerText='+'+s.keNumber; document.getElementById('payToName').innerText=s.keName; document.getElementById('payAmt2').innerText='TZS '+chosenPkg.price.toLocaleString(); document.getElementById('paySite2').innerText=chosenSite; document.getElementById('payPkg2').innerText=chosenPkg.name; document.getElementById('payMethodName').innerText=chosenPay+' → Kenya'; document.getElementById('payProcedure').innerHTML=getProcedure(chosenPay);}
-function goPay(){if(!chosenPkg){alert('Chagua package kwanza');return;} document.getElementById('pkgScreen').style.display='none';document.getElementById('payScreen').style.display='block';document.getElementById('payPhone').value=user.phone; renderPay(); updatePayDisplay();}
-function previewShot(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=()=>{currentShot=r.result; let img=document.getElementById('shotPreview'); img.src=currentShot; img.style.display='block';}; r.readAsDataURL(f);}
-function submitPayment(){if(!currentShot){document.getElementById('payMsg').innerText='Tafadhali upload Screenshot kwanza 📸';return;} let phone=cleanTZ(document.getElementById('payPhone').value); let all=JSON.parse(localStorage.getItem('kwetz_pending')||'[]'); let id='PAY-'+Date.now(); all.push({id,phone,userPhone:user.phone,site:chosenSite,pkg:chosenPkg.name,amount:chosenPkg.price,method:chosenPay,shot:currentShot,time:new Date().toLocaleString(),status:'pending'}); localStorage.setItem('kwetz_pending',JSON.stringify(all)); localStorage.setItem('kwetz_my_last',id); document.getElementById('payScreen').style.display='none';document.getElementById('waitScreen').style.display='block';document.getElementById('waitInfo').innerText='Package: '+chosenPkg.name+' | TZS '+chosenPkg.price.toLocaleString()+' | Ref: '+id;}
-function checkApproval(){let id=localStorage.getItem('kwetz_my_last'); let all=JSON.parse(localStorage.getItem('kwetz_pending')||'[]'); let p=all.find(x=>x.id===id); if(p&&p.status==='approved') showPred(); else if(p&&p.status==='rejected') alert('Payment imekataliwa. WhatsApp Admin.'); else alert('Bado haija-approve. Subiri kidogo.');}
-function applySettings(){let s=getSettings(); let pe=document.querySelector('.pred'); if(pe) pe.innerText='TARGET '+s.odds; document.getElementById('predRange').innerText=s.range; document.getElementById('predWindow').innerText=s.window; document.getElementById('videoTitle').innerText=s.videoTitle; let vb=document.getElementById('videoBox'); if(s.video.includes('youtube')||s.video.includes('youtu.be')){let id=s.video.split('v=')[1]||s.video.split('/').pop(); vb.innerHTML=`<iframe width="100%" height="200" src="https://www.youtube.com/embed/${id}" frameborder="0" allowfullscreen></iframe>`;} else if(s.video){vb.innerHTML=`<video controls width="100%"><source src="${s.video}"></video>`;} else vb.innerHTML='<p style="color:#aaa">No video yet - Admin will upload</p>';}
-function showPred(){applySettings(); document.getElementById('waitScreen').style.display='none';document.getElementById('payScreen').style.display='none';document.getElementById('predScreen').style.display='block';document.getElementById('predSite').innerText=chosenSite;document.getElementById('predPkg').innerText=chosenPkg.name;let exp=new Date(Date.now()+chosenPkg.time*3600*1000);document.getElementById('predExpiry').innerText=exp.toLocaleString();let hist=[{d:'Today 20:00',out:'3.45x',w:true},{d:'Today 14:00',out:'1.20x',w:false},{d:'Yesterday 20:00',out:'3.12x',w:true},{d:'Yesterday 14:00',out:'4.80x',w:true}];document.getElementById('history').innerHTML=hist.map(h=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #333"><span>${h.d}</span><b style="color:${h.w?'#00ff88':'#ff4444'}">${h.out} ${h.w?'✅ WIN':'❌ LOSS'}</b></div>`).join('');}
-function logout(){location.reload();}
-function showAdmin(){document.getElementById('authScreen').style.display='none';document.getElementById('adminScreen').style.display='block';}
-function hideAdmin(){document.getElementById('adminScreen').style.display='none';document.getElementById('authScreen').style.display='block';}
-function unlockAdmin(){if(document.getElementById('adminPin').value==='1234'){document.getElementById('adminForm').style.display='block';let s=getSettings();document.getElementById('aWhatsapp').value=s.whatsapp;document.getElementById('aOdds').value=s.odds;document.getElementById('aRange').value=s.range;document.getElementById('aWindow').value=s.window;document.getElementById('aVideo').value=s.video;document.getElementById('aVideoTitle').value=s.videoTitle;document.getElementById('aKeNumber').value=s.keNumber;document.getElementById('aKeName').value=s.keName;document.getElementById('adminMsg').innerText='Unlocked ✅';renderPending();}else document.getElementById('adminMsg').innerText='Wrong PIN';}
-function saveAdmin(){let s={whatsapp:document.getElementById('aWhatsapp').value,odds:document.getElementById('aOdds').value,range:document.getElementById('aRange').value,window:document.getElementById('aWindow').value,video:document.getElementById('aVideo').value,videoTitle:document.getElementById('aVideoTitle').value,keNumber:document.getElementById('aKeNumber').value.replace('+',''),keName:document.getElementById('aKeName').value};localStorage.setItem('kwetz_settings',JSON.stringify(s));document.getElementById('saveMsg').innerText='Saved! Clients wataona mabadiliko sasa.';}
-function renderPending(){let all=JSON.parse(localStorage.getItem('kwetz_pending')||'[]');let box=document.getElementById('pendingList');if(!all.length){box.innerHTML='<p>No pending payments</p>';return;}box.innerHTML=all.slice().reverse().map(p=>`<div style="background:#222;padding:12px;border-radius:10px;margin:8px 0"><b>${p.phone}</b> - ${p.pkg} - TZS ${p.amount.toLocaleString()} - ${p.method}<br><small>${p.site} | ${p.time} | ${p.status}</small><br><img src="${p.shot}" style="width:100%;border-radius:8px;margin:8px 0"><button onclick="approvePay('${p.id}')" style="background:#00a651;color:#fff;border:none;padding:10px;border-radius:8px;width:48%">✅ Approve</button> <button onclick="rejectPay('${p.id}')" style="background:#e11d2e;color:#fff;border:none;padding:10px;border-radius:8px;width:48%">❌ Reject</button></div>`).join('');}
-function approvePay(id){let all=JSON.parse(localStorage.getItem('kwetz_pending')||'[]');all=all.map(x=>x.id===id?{...x,status:'approved'}:x);localStorage.setItem('kwetz_pending',JSON.stringify(all));renderPending();alert('Approved ✅');}
-function rejectPay(id){let all=JSON.parse(localStorage.getItem('kwetz_pending')||'[]');all=all.map(x=>x.id===id?{...x,status:'rejected'}:x);localStorage.setItem('kwetz_pending',JSON.stringify(all));renderPending();}
-</script></body></html>
+<div class="card"><h3>📡 Signals Zako - Kwa Wingi (Bulk)</h3><p style="color:#aaa;font-size:13px">Hizi ndio signals zako zote za leo. Cheza moja baada ya nyingine, usiruke.</p><div id="bulkSignals"></div></div>
+
+<div class="card" id="videoCard" style="display:none"><h3>🎥 Mbio Zilizopita - Uthibitisho</h3><p id="videoTitle" style="text-align:center">Jana - Tumeshinda 3.45x</p><div id="videoBox" style="text-align:center"></div></div>
+
+<div class="card"><h3>📊 Matokeo Yangu ya Nyuma</h3><div id="history"></div></div>
+<div class="card"><button class="green" onclick="window.open('https://wa.me/'+getSettings().whatsapp)">WhatsApp Mimi</button></div>
+<button class="white" onclick="logout()">T
